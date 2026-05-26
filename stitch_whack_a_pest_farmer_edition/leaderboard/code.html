@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Whack-a-Pest Leaderboard</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Domine and Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#7c5800",
+                    "secondary-container": "#fdc65c",
+                    "on-secondary-container": "#745200",
+                    "on-tertiary-fixed": "#001e30",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#fff1eb",
+                    "on-tertiary-fixed-variant": "#044b71",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#002201",
+                    "on-primary-fixed-variant": "#23501e",
+                    "outline": "#72796e",
+                    "on-secondary-fixed-variant": "#5e4200",
+                    "secondary-fixed-dim": "#f4be55",
+                    "on-error-container": "#93000a",
+                    "primary": "#154212",
+                    "tertiary": "#003c5d",
+                    "surface-container-highest": "#ffdbc9",
+                    "surface-tint": "#3b6934",
+                    "inverse-primary": "#a1d494",
+                    "on-background": "#2d1607",
+                    "tertiary-fixed": "#cbe6ff",
+                    "on-tertiary-container": "#94c8f4",
+                    "on-primary-container": "#9dd090",
+                    "primary-fixed": "#bcf0ae",
+                    "secondary-fixed": "#ffdea7",
+                    "inverse-on-surface": "#ffede5",
+                    "on-surface-variant": "#42493e",
+                    "inverse-surface": "#452a1a",
+                    "surface-container-high": "#ffe3d4",
+                    "surface": "#fff8f6",
+                    "surface-variant": "#ffdbc9",
+                    "tertiary-fixed-dim": "#98ccf8",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#fff8f6",
+                    "on-secondary-fixed": "#271900",
+                    "surface-container": "#ffeae0",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c2c9bb",
+                    "tertiary-container": "#17547a",
+                    "primary-fixed-dim": "#a1d494",
+                    "primary-container": "#2d5a27",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#fed1b9",
+                    "background": "#fff8f6",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#2d1607"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "stack-md": "24px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "gutter": "24px",
+                    "stack-sm": "12px",
+                    "stack-lg": "40px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Domine"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Domine"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Domine"],
+                    "headline-lg": ["Domine"],
+                    "label-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .wood-grain {
+            background-color: #452a1a;
+            background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 1px, transparent 1px, transparent 10px);
+        }
+        .chalkboard {
+            background-color: #2d3e2d;
+            background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .pest-counter-font {
+            font-family: 'Domine', serif;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md overflow-x-hidden pb-32">
+<!-- Top AppBar (from Shared Components) -->
+<header class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-20 bg-surface dark:bg-surface-dim border-b-2 border-secondary/10 shadow-[0_4px_0_0_rgba(67,40,24,0.1)] fixed top-0 z-50">
+<div class="flex items-center gap-4">
+<h1 class="font-display-lg text-display-lg text-primary dark:text-primary-fixed">Whack-a-Pest</h1>
+</div>
+<div class="flex items-center gap-base">
+<button class="material-symbols-outlined text-primary p-2 hover:opacity-80 active:translate-y-0.5 transition-transform">help</button>
+<button class="material-symbols-outlined text-primary p-2 hover:opacity-80 active:translate-y-0.5 transition-transform">settings</button>
+<div class="w-10 h-10 rounded-full bg-secondary-fixed border-2 border-primary/20 flex items-center justify-center overflow-hidden">
+<img alt="Player Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbl32xz-DTSelbOS0ga1akn855-rmhmXgTERClxWnhnS2f2O28SElcQAHwg4agEoLHJa8EP02PM1CW9khoODAYd-koyYJZaa_Oi5vlkuepX2jk053ujPaFzzu_eppxezrlnIEzb4_-YXbvgiNPnbLHx-9QrCjntqsqb9ObKkuKceUIC3ROepBL5Rd2lsPFtoCtJGv_XDCjKhCIOVldWJtKtm-vo4U5LzyRCgvtUh41vEI4V3VW9zZylCmc_gf5O563Vz30VKNrIY0X"/>
+</div>
+</div>
+</header>
+<main class="mt-28 px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
+<!-- Hero Section: Mechanical Arcade Scoreboard Style -->
+<div class="flex flex-col items-center mb-stack-lg animate-fade-in">
+<div class="relative bg-tertiary text-on-tertiary-container p-stack-md rounded-xl border-[6px] border-surface-container-highest shadow-[0_8px_0_0_rgba(67,40,24,0.2)] mb-stack-md transform -rotate-1">
+<span class="absolute -top-4 -left-4 bg-secondary text-on-secondary px-4 py-1 rounded-full font-label-md text-label-md shadow-md">SEASON 1</span>
+<h2 class="font-display-lg text-display-lg text-center uppercase tracking-tight pest-counter-font">Leaderboard</h2>
+<div class="flex items-center justify-center gap-4 mt-base">
+<span class="material-symbols-outlined text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<p class="font-label-md text-label-md text-tertiary-fixed">THE ELITE EXTERMINATORS</p>
+<span class="material-symbols-outlined text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Podium Section (Top 3) -->
+<section class="lg:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-gutter mb-stack-md">
+<!-- Rank 2 -->
+<div class="order-2 md:order-1 self-end bg-surface-container border-2 border-[#432818]/10 rounded-xl p-stack-md shadow-[0_4px_0_0_rgba(67,40,24,0.1)] relative transform hover:-translate-y-1 transition-all">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full border-4 border-slate-300 bg-white overflow-hidden shadow-lg">
+<img alt="Farmer Annie" class="w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIECP2wnWlhgoGSAlsAC5XMfbEpK1U_wmeR_DY7cCTeKrHyUsUhZ3LfqSNQ25bTwqJwsOsJEwzfgMM-P4oXEkiWSIox730adC7TB54WH25bHFsDXebkqzTkNbT0ayLZnIVNwq4_EoJyCmbURgykk9u9OOIHT_wFWmZYR6NqQDr_gJmYrSwtERY82syyzjGsUSi8usBJOZz2-KYQjmAm0C5rGDwIU-tV0LazuXAy0lPUZbHmmXny22iki-LIbhIEwNJ_wVp8FANHS7u"/>
+</div>
+<div class="mt-8 text-center">
+<span class="bg-slate-300 text-on-surface px-3 py-0.5 rounded-full font-label-md text-label-md">#2</span>
+<h3 class="font-headline-md text-headline-md mt-base">Farmer Annie</h3>
+<p class="text-on-surface-variant text-label-md">Sunnyside Acres</p>
+<div class="mt-stack-sm py-2 px-4 bg-tertiary-container rounded-lg inline-block">
+<span class="text-on-tertiary-container font-display-lg text-headline-lg">24,500</span>
+</div>
+</div>
+</div>
+<!-- Rank 1 -->
+<div class="order-1 md:order-2 bg-secondary-container border-2 border-secondary rounded-xl p-stack-md shadow-[0_6px_0_0_#7c5800] relative transform scale-105 z-10 hover:-translate-y-2 transition-all">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 w-24 h-24 rounded-full border-[6px] border-secondary bg-white overflow-hidden shadow-xl">
+<img alt="Farmer Rex" class="w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3GGP-VrAgVjm3WIkdxUYaQabR6iHhnNWmsjmOot5evE9TPKShknCZroU6B_g4F4tYOrGqe72s4Juh_CXDEoKmc7cTnAiarBnygkxdzuPgie-PGP2avt15fI-8jgpgvwtFl9mGbtpUxQ9AN59VIYY2-YnfbUN0mSIN6h3EsmEvU20S3uMTtaBOumXVIxafigmaA-RvzDC-e393cH1rYKjeCFZsC-rBVRYHts3z7BGl-u9Px1O55NGZdfHlm7bbWQSwVI9q1948FC45"/>
+</div>
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 rotate-12">
+<span class="material-symbols-outlined text-4xl text-secondary" style="font-variation-settings: 'FILL' 1;">rewarded_ads</span>
+</div>
+<div class="mt-12 text-center">
+<span class="bg-secondary text-on-secondary px-4 py-1 rounded-full font-label-md text-label-md">CHAMPION</span>
+<h3 class="font-display-lg text-headline-lg mt-base">Farmer Rex</h3>
+<p class="text-on-secondary-container text-label-md">Golden Valley Farm</p>
+<div class="mt-stack-sm py-3 px-6 bg-secondary text-white rounded-lg inline-block shadow-inner">
+<span class="font-display-lg text-display-lg">28,920</span>
+</div>
+</div>
+</div>
+<!-- Rank 3 -->
+<div class="order-3 md:order-3 self-end bg-surface-container border-2 border-[#432818]/10 rounded-xl p-stack-md shadow-[0_4px_0_0_rgba(67,40,24,0.1)] relative transform hover:-translate-y-1 transition-all">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full border-4 border-orange-400 bg-white overflow-hidden shadow-lg">
+<img alt="Farmer Silas" class="w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJnCHtfSI7exmZH54cn5ZaWtUKyUoy2QalNnvQrn_a7PfjEuoIJ9J44YoZEYsnSFftkgvEI5-2tAKmFyMQTVtruad0x-BzupZFe314LGaLJedPo9TU6vusZIzz2rFDwLmz0b57_eVRAlWpMU8GZENch9KDvL1VT5B6XtXtgcgTwFK7Qlsw6HVmLT5rwx44FqFuq0vat8hlI3keC54fIdnLK1CiseBgEVtrVUuEGRAoDhZrtwLaYdHAtoCmmHxS67XVOMHii_00DJZz"/>
+</div>
+<div class="mt-8 text-center">
+<span class="bg-orange-400 text-white px-3 py-0.5 rounded-full font-label-md text-label-md">#3</span>
+<h3 class="font-headline-md text-headline-md mt-base">Farmer Silas</h3>
+<p class="text-on-surface-variant text-label-md">Dusty Ridge</p>
+<div class="mt-stack-sm py-2 px-4 bg-tertiary-container rounded-lg inline-block">
+<span class="text-on-tertiary-container font-display-lg text-headline-lg">22,180</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Chalkboard List (Ranks 4-10) -->
+<section class="lg:col-span-8">
+<div class="chalkboard rounded-xl p-stack-md md:p-stack-lg border-[10px] border-[#432818] shadow-2xl relative">
+<div class="absolute top-4 right-4 rotate-12 opacity-50 hidden md:block">
+<div class="w-12 h-4 bg-white/20 rounded-full blur-sm"></div>
+</div>
+<h4 class="font-display-lg text-headline-md text-white mb-stack-md border-b-2 border-white/20 pb-4">Top Farm Hands</h4>
+<div class="space-y-4">
+<!-- List Item -->
+<div class="flex items-center justify-between p-stack-sm hover:bg-white/5 rounded-lg transition-colors group">
+<div class="flex items-center gap-4">
+<span class="font-display-lg text-headline-md text-white/40 w-8">4</span>
+<div class="w-12 h-12 rounded-full border-2 border-white/20 bg-white/10 overflow-hidden">
+<img alt="Molly" class="w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA3e-T_Lh6VfHUHJOuPed9ozfPRphg_HGgfKJvzFAsmLtmw0faj7fSr9anfa_WvoM5RMe-i6UOgEbRHiv1g9HQSv4KTCKHq1Uklm7mr3Tcpruu8oEY9fKQR-2MjZp_iRkXAieknq7JUa0yzUxkZWmAmh-047cFcoNHN59zJdwLILr4opnQf7Zz_gF7ZDI5HeSx-Pw-guMLBUu2Tz0RD90fUQdhwd4l688KsvIpREHDNrZyEqdkcFCyWwQZ-TIb0Ptw0wE7ezJUUNLn"/>
+</div>
+<div>
+<p class="text-white font-headline-md group-hover:text-secondary-container transition-colors">Farmer Molly</p>
+<p class="text-white/60 text-label-md">Peach Creek</p>
+</div>
+</div>
+<span class="font-display-lg text-headline-md text-white">19,440</span>
+</div>
+<div class="flex items-center justify-between p-stack-sm hover:bg-white/5 rounded-lg transition-colors group">
+<div class="flex items-center gap-4">
+<span class="font-display-lg text-headline-md text-white/40 w-8">5</span>
+<div class="w-12 h-12 rounded-full border-2 border-white/20 bg-white/10 overflow-hidden">
+<img alt="Pete" class="w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbELaJuAVcuHD_aveNMUQJaJMYQCHVS9V4kI83n_UriwxlkYNI1K6Z9XRe_Vp_2mVK-o_JnLTDU7-uKNDCmVg45XD5u_SbJqnSvog_btCHw1Z4H3Ke4yUIy4kZ3lkqnPvN724zO1bPSItzJp7qkbTXhf-bc7SHuYv_LrxhK34g0L1pZcGAIQr4T-9H8FQ5lL-yrk4-TZ9PGJnQyFp4WOdQZueHdY286o3PvxB9RIkLrGfS9b_UnXBMlZVpLLsLaKUvfADaRYkdrgU1"/>
+</div>
+<div>
+<p class="text-white font-headline-md group-hover:text-secondary-container transition-colors">Farmer Pete</p>
+<p class="text-white/60 text-label-md">Muddy Waters</p>
+</div>
+</div>
+<span class="font-display-lg text-headline-md text-white">18,100</span>
+</div>
+<div class="flex items-center justify-between p-stack-sm hover:bg-white/5 rounded-lg transition-colors group">
+<div class="flex items-center gap-4">
+<span class="font-display-lg text-headline-md text-white/40 w-8">6</span>
+<div class="w-12 h-12 rounded-full border-2 border-white/20 bg-white/10 overflow-hidden">
+<img alt="Clara" class="w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6Y5x_IxrdQ4PWb067LDDhn7z-H5NUAFHltQld7fyLKx9kKlaUP29nDbK3YN2LGXDOfln8pnzv_cPxjRz-CNJiXFxN0DIAcHLZJPO1Rn1s5G3LaPY2u71LuGTDPjbWGonthwvVdM3a6UPzhznRn4hylJPgvMryWZyW5EbcMIp6IinRK0nga5c5slCxuqutgUEDJF68Z6W693g6Ed2Gks60qgO4aZtUCRBo4xH7Ix3O95vckkIFv76pyxIzLfmOisI_16s_hEeyEDK-"/>
+</div>
+<div>
+<p class="text-white font-headline-md group-hover:text-secondary-container transition-colors">Farmer Clara</p>
+<p class="text-white/60 text-label-md">Blueberry Hill</p>
+</div>
+</div>
+<span class="font-display-lg text-headline-md text-white">16,750</span>
+</div>
+<div class="flex items-center justify-between p-stack-sm bg-white/10 rounded-lg group border-2 border-secondary-container/30">
+<div class="flex items-center gap-4">
+<span class="font-display-lg text-headline-md text-secondary-container w-8">7</span>
+<div class="w-12 h-12 rounded-full border-2 border-secondary-container bg-white/10 overflow-hidden">
+<img alt="You" class="w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKHVq3NiR1qvfzlOxun4h5_nWQhY6hLFVw3DnCDiV2HhApFa92S_rt_J0nIn1cTlJ7S2t-_5-bz5EM951v1B-v5YVtPKinf6Y_utaxtQVwi-Z6xVXnRRXh3nXO3LqRy8q776U4OkdBmXqNCBB6e64-bUuzKWCJ0Sf-JYzQrnjNf9tMoXpTqA0WAG5IOJe0tFocwTFU7D5Rc0nYA3ASrMnsDhC0Mdc1oWFU9HIBmAxVAQK1OpCYzai121VxSZi7rKAvoi83LXOqfoh6"/>
+</div>
+<div>
+<p class="text-secondary-container font-headline-md">Farmer Joe (You)</p>
+<p class="text-white/60 text-label-md">Clover Patch</p>
+</div>
+</div>
+<span class="font-display-lg text-headline-md text-secondary-container">15,920</span>
+</div>
+<div class="flex items-center justify-between p-stack-sm hover:bg-white/5 rounded-lg transition-colors group">
+<div class="flex items-center gap-4">
+<span class="font-display-lg text-headline-md text-white/40 w-8">8</span>
+<div class="w-12 h-12 rounded-full border-2 border-white/20 bg-white/10 overflow-hidden">
+<img alt="Hank" class="w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpB10V2eyPMO6oogAgVejsCR0njU6KpD44hTaWDXQVpbTJdpOwFYDmihqtlWuKziBTx1qRGFFH-eSimCtLZiBcnKcbxc-VpywWjiTSP5cEKqGxsnOSRo5dAdnvbLM71k1x2nGraWIVTjQlWFwMmAN0wEWg6xtGMzP9YsHp1uPGIEYTwpgGHkyDLLB3scTnl7pzWSpX5XOUtDIdgoe0W5rTWpdMDSVDPVCrcNJhjRtyN6QDoAMnYQOwJwlSQqJEGLxP67NK0dTMrqT5"/>
+</div>
+<div>
+<p class="text-white font-headline-md group-hover:text-secondary-container transition-colors">Farmer Hank</p>
+<p class="text-white/60 text-label-md">Rusty Fork</p>
+</div>
+</div>
+<span class="font-display-lg text-headline-md text-white">14,200</span>
+</div>
+<div class="flex items-center justify-between p-stack-sm hover:bg-white/5 rounded-lg transition-colors group">
+<div class="flex items-center gap-4">
+<span class="font-display-lg text-headline-md text-white/40 w-8">9</span>
+<div class="w-12 h-12 rounded-full border-2 border-white/20 bg-white/10 overflow-hidden">
+<img alt="Sarah" class="w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDYGz7cnkuXWcEYd-6Sq6mRBZ8Kz1qP42muX-t9aJyS8HmF26tC07XQ6o_D15Yb4orm0RRI-W9mLpPwQL_Ev6NM1rglFFAekkQ0pI50GixOcXSF7sFoU3E4XqA6GSxTxJIMTzTA4h7oagX6vN49z2KNxobEOQc68bZTEGPgBdpaSv1CJM-ipa2ZSJNNeuFD8SdtnDP0keZ8lxvaB2Cbsk8E-hyy8rSUZGe0rY0gq3Wg-iatPVC7idhPFQDeKQpMFS0_mtJOKHPgqgq"/>
+</div>
+<div>
+<p class="text-white font-headline-md group-hover:text-secondary-container transition-colors">Farmer Sarah</p>
+<p class="text-white/60 text-label-md">Willow Creek</p>
+</div>
+</div>
+<span class="font-display-lg text-headline-md text-white">12,880</span>
+</div>
+<div class="flex items-center justify-between p-stack-sm hover:bg-white/5 rounded-lg transition-colors group">
+<div class="flex items-center gap-4">
+<span class="font-display-lg text-headline-md text-white/40 w-8">10</span>
+<div class="w-12 h-12 rounded-full border-2 border-white/20 bg-white/10 overflow-hidden">
+<img alt="Otis" class="w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFRIQaOVzFgNLEudyCOanNPp8L1baAWVRiVtO5MMOH7NepLwqUmmwwVz7pI9PrGJFe12_OnbUztLT3XvOOf5DdnnK1PXTwxl3aKrPOTafMtakmEqzBZtEa6vkmSfmPy2jPMeC41vZgwP4RpppMgZeig9uk9Yi8evRTJzFh8pcal6evzQHiSKoImWUZnDiaR0vouHmmqM2hV1SPOQVOkjtOYPWDRn-vNRsKswLtK-jLPZp5WHYGTKSdh6siOMK7Hjlf5zkI2EN2oiqM"/>
+</div>
+<div>
+<p class="text-white font-headline-md group-hover:text-secondary-container transition-colors">Farmer Otis</p>
+<p class="text-white/60 text-label-md">Stable Ground</p>
+</div>
+</div>
+<span class="font-display-lg text-headline-md text-white">11,400</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Sidebar / Action Area -->
+<aside class="lg:col-span-4 flex flex-col gap-gutter">
+<!-- User Stats Card: Plank Style -->
+<div class="bg-surface-container border-2 border-[#432818]/10 rounded-xl p-stack-md shadow-[0_4px_0_0_rgba(67,40,24,0.1)] relative overflow-hidden">
+<div class="absolute inset-0 wood-grain opacity-[0.03] pointer-events-none"></div>
+<h5 class="font-headline-md text-headline-md text-primary mb-stack-sm flex items-center gap-2">
+<span class="material-symbols-outlined">agriculture</span> Your Harvest
+                    </h5>
+<div class="space-y-4 relative z-10">
+<div class="flex justify-between items-center py-2 border-b border-secondary/10">
+<span class="text-on-surface-variant font-label-md">Pests Whacked</span>
+<span class="font-headline-md text-primary">1,248</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-secondary/10">
+<span class="text-on-surface-variant font-label-md">Total Points</span>
+<span class="font-headline-md text-primary">15,920</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="text-on-surface-variant font-label-md">Personal Best</span>
+<span class="font-headline-md text-secondary">16,200</span>
+</div>
+</div>
+<div class="mt-stack-md">
+<p class="text-label-md text-on-surface-variant mb-base">Season Progress</p>
+<div class="w-full h-4 bg-surface rounded-full overflow-hidden border border-secondary/20">
+<div class="h-full bg-primary-container w-[65%] rounded-full shadow-inner"></div>
+</div>
+<p class="text-right text-[12px] mt-1 text-on-surface-variant">65% to next reward</p>
+</div>
+</div>
+<!-- Call to Actions -->
+<div class="flex flex-col gap-4">
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-headline-md text-headline-md shadow-[0_6px_0_0_#0a2109] hover:bg-primary-container transition-all active:translate-y-1 active:shadow-[0_2px_0_0_#0a2109] flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">sports_esports</span>
+                        Play Again
+                    </button>
+<button class="w-full bg-secondary-container text-on-secondary-container py-4 rounded-xl font-headline-md text-headline-md shadow-[0_6px_0_0_#7c5800] hover:opacity-90 transition-all active:translate-y-1 active:shadow-[0_2px_0_0_#7c5800] flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">agriculture</span>
+                        Back to Farm
+                    </button>
+</div>
+<!-- Community Card -->
+<div class="bg-tertiary-container text-on-tertiary-container p-stack-md rounded-xl shadow-[0_4px_0_0_#001e30] flex flex-col items-center text-center">
+<img alt="Community Guild" class="w-16 h-16 mb-base" data-alt="A stylized digital icon representing a farming guild or community group. The visual style is friendly and playful with soft organic shapes, set against a dark blue background to contrast with the vibrant green and yellow agricultural themes of the UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgyABxve_2e5rtyoBZp018pV7NqOLUDvAkY_rvewHdV0MTfu0Vt9Fnsh-saZmjmwdu_VJTCnZRFJKizU0T_kPSnIqopBe9WKnAEZdlY3chTwsOLIhQvWHhgS-5_oIcCDPO_WPJS_PmVUmAdn_sekuBiLSIFhTVAVjNJYjHZVDR1k9osv2Jq_S2PhlN-EzjFHQj0yNU5ybsKaleNAwFrnCN8o4zS-V0xsSHACEIlciE8Ob1aq-WduwCP6WGfkZKolk1gl2lFGfWy6Cz"/>
+<h6 class="font-headline-md text-headline-md mb-base">Whack-a-Palooza!</h6>
+<p class="text-body-md opacity-80 mb-stack-sm">Join the weekend challenge and win exclusive farm skins.</p>
+<button class="text-label-md font-label-md underline hover:opacity-70">View Challenges</button>
+</div>
+</aside>
+</div>
+</main>
+<!-- Bottom NavBar (from Shared Components) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-24 px-4 pb-safe bg-surface-container dark:bg-surface-container-low border-t-2 border-secondary/10 shadow-[0_-4px_0_0_rgba(67,40,24,0.1)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high active:translate-y-1 transition-all" href="#">
+<span class="material-symbols-outlined">sports_esports</span>
+<span class="font-label-md text-label-md">Play</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1 shadow-[0_4px_0_0_#7c5800] active:translate-y-1 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+<span class="font-label-md text-label-md font-bold">Leaderboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high active:translate-y-1 transition-all" href="#">
+<span class="material-symbols-outlined">agriculture</span>
+<span class="font-label-md text-label-md">Farm</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high active:translate-y-1 transition-all" href="#">
+<span class="material-symbols-outlined">shopping_basket</span>
+<span class="font-label-md text-label-md">Shop</span>
+</a>
+</nav>
+<script>
+        // Simple interactivity for the buttons to demonstrate the mechanical press
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.classList.add('scale-[0.98]');
+            });
+            el.addEventListener('mouseup', () => {
+                el.classList.remove('scale-[0.98]');
+            });
+            el.addEventListener('mouseleave', () => {
+                el.classList.remove('scale-[0.98]');
+            });
+        });
+
+        // Atmospheric effect: Subtle floating of the leaderboard title
+        const titleContainer = document.querySelector('.pest-counter-font').parentElement;
+        let angle = 0;
+        function animate() {
+            angle += 0.05;
+            const y = Math.sin(angle) * 3;
+            const r = -1 + Math.cos(angle) * 0.5;
+            titleContainer.style.transform = `translateY(${y}px) rotate(${r}deg)`;
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body></html>
